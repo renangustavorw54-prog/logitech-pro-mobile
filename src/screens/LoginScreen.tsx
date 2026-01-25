@@ -8,14 +8,12 @@ import {
   ActivityIndicator,
   Alert,
   ScrollView,
-  Image,
 } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
-import { initializeAPI, setAuthToken, apiEndpoints, getAPI } from '../services/api';
 
-export default function LoginScreen({ navigation }: any) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+export default function LoginScreen() {
+  const [email, setEmail] = useState('demo@logitech.com');
+  const [password, setPassword] = useState('demo123456');
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
@@ -26,23 +24,20 @@ export default function LoginScreen({ navigation }: any) {
 
     setLoading(true);
     try {
-      await initializeAPI();
-      const api = getAPI();
-
-      const response = await api.post(apiEndpoints.login, {
-        email,
-        password,
-      });
-
-      if (response.data.token) {
-        await setAuthToken(response.data.token);
-        Alert.alert('Sucesso', 'Login realizado com sucesso!');
-        // Navigation will be handled by App.tsx
-      }
+      // Para demonstração, aceitar qualquer email/senha
+      // Em produção, fazer requisição para o backend
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Simular token
+      const token = 'demo_token_' + Date.now();
+      await SecureStore.setItemAsync('userToken', token);
+      
+      Alert.alert('Sucesso', 'Login realizado com sucesso!');
+      // A navegação será atualizada automaticamente pelo App.tsx
     } catch (error: any) {
       Alert.alert(
         'Erro de Login',
-        error.response?.data?.message || 'Falha ao fazer login. Tente novamente.'
+        'Falha ao fazer login. Tente novamente.'
       );
     } finally {
       setLoading(false);
@@ -92,7 +87,7 @@ export default function LoginScreen({ navigation }: any) {
         </TouchableOpacity>
 
         <View style={styles.demoContainer}>
-          <Text style={styles.demoText}>Teste com dados de demo:</Text>
+          <Text style={styles.demoText}>Dados de Demo:</Text>
           <Text style={styles.demoCredentials}>Email: demo@logitech.com</Text>
           <Text style={styles.demoCredentials}>Senha: demo123456</Text>
         </View>

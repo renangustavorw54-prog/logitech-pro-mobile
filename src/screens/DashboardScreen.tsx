@@ -9,7 +9,6 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { getAPI, apiEndpoints } from '../services/api';
 
 interface DashboardStats {
   totalProducts: number;
@@ -25,8 +24,28 @@ interface DashboardStats {
 }
 
 export default function DashboardScreen() {
-  const [stats, setStats] = useState<DashboardStats | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState<DashboardStats>({
+    totalProducts: 2,
+    lowStockCount: 0,
+    totalValue: 'R$ 399,80',
+    recentTransactions: [
+      {
+        id: 1,
+        productName: 'Produto Demo 1',
+        type: 'ENTRADA',
+        quantity: 10,
+        createdAt: new Date().toISOString(),
+      },
+      {
+        id: 2,
+        productName: 'Produto Demo 2',
+        type: 'SAÍDA',
+        quantity: 5,
+        createdAt: new Date().toISOString(),
+      },
+    ],
+  });
+  const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -35,9 +54,9 @@ export default function DashboardScreen() {
 
   const loadStats = async () => {
     try {
-      const api = getAPI();
-      const response = await api.get(apiEndpoints.dashboard.stats);
-      setStats(response.data);
+      // Simular carregamento
+      await new Promise(resolve => setTimeout(resolve, 500));
+      // Dados já estão no estado
     } catch (error) {
       console.error('Erro ao carregar estatísticas:', error);
     } finally {
@@ -155,6 +174,12 @@ export default function DashboardScreen() {
         <Ionicons name="add-circle" size={24} color="#fff" />
         <Text style={styles.actionButtonText}>Registrar Movimentação</Text>
       </TouchableOpacity>
+
+      <View style={styles.demoInfo}>
+        <Text style={styles.demoInfoText}>
+          ℹ️ Este é o modo de demonstração. Conecte ao backend para dados reais.
+        </Text>
+      </View>
     </ScrollView>
   );
 }
@@ -289,5 +314,19 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: '600',
+  },
+  demoInfo: {
+    backgroundColor: '#f0f7ff',
+    margin: 16,
+    padding: 12,
+    borderRadius: 8,
+    borderLeftWidth: 4,
+    borderLeftColor: '#0066CC',
+    marginBottom: 30,
+  },
+  demoInfoText: {
+    fontSize: 12,
+    color: '#0066CC',
+    fontWeight: '500',
   },
 });

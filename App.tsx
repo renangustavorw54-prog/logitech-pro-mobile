@@ -92,7 +92,7 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f5f5f5' }}>
         <ActivityIndicator size="large" color="#0066CC" />
       </View>
     );
@@ -102,9 +102,17 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {userToken == null ? (
-          <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen 
+            name="Login" 
+            component={LoginScreen}
+            options={{ animationEnabled: false }}
+          />
         ) : (
-          <Stack.Screen name="Home" component={DashboardTabs} />
+          <Stack.Screen 
+            name="Home" 
+            component={DashboardTabs}
+            options={{ animationEnabled: false }}
+          />
         )}
       </Stack.Navigator>
     </NavigationContainer>
