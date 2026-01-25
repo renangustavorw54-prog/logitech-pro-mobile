@@ -1,50 +1,163 @@
-# Welcome to your Expo app 👋
+# LogiTech Pro Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile multiplataforma (iOS e Android) para gerenciamento de estoque em tempo real. Desenvolvido com React Native e Expo.
 
-## Get started
+## 🎯 Características
 
-1. Install dependencies
+- **Dashboard em Tempo Real** - Visualize estatísticas do seu estoque instantaneamente
+- **Gerenciamento de Produtos** - Acesse e gerencie produtos em qualquer lugar
+- **Registro de Movimentações** - Registre entradas e saídas de estoque
+- **Alertas de Estoque** - Receba notificações de estoque baixo
+- **Sincronização Automática** - Dados sempre sincronizados com o servidor
+- **Autenticação Segura** - Login seguro com token JWT
+- **Interface Responsiva** - Design otimizado para todos os tamanhos de tela
 
-   ```bash
-   npm install
-   ```
+## 📋 Pré-requisitos
 
-2. Start the app
+- Node.js 16+ ou superior
+- npm ou yarn
+- Expo CLI instalado globalmente: `npm install -g expo-cli`
+- Aplicativo Expo Go instalado no seu dispositivo (para testes)
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Começando
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 1. Instalar Dependências
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Configurar Variáveis de Ambiente
 
-## Learn more
+Crie um arquivo `.env` na raiz do projeto:
 
-To learn more about developing your project with Expo, look at the following resources:
+```env
+EXPO_PUBLIC_API_URL=http://seu-servidor:3000/api
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3. Iniciar o App
 
-## Join the community
+```bash
+npm start
+```
 
-Join our community of developers creating universal apps.
+Isso abrirá o Expo CLI. Você pode:
+- Pressionar `i` para abrir no simulador iOS (macOS apenas)
+- Pressionar `a` para abrir no emulador Android
+- Escanear o QR code com Expo Go para abrir no seu dispositivo
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📱 Estrutura do Projeto
+
+```
+logitech-pro-mobile/
+├── src/
+│   ├── screens/          # Telas do aplicativo
+│   │   ├── LoginScreen.tsx
+│   │   ├── DashboardScreen.tsx
+│   │   ├── ProductsScreen.tsx
+│   │   ├── MovementsScreen.tsx
+│   │   ├── AlertsScreen.tsx
+│   │   └── ProfileScreen.tsx
+│   ├── services/         # Serviços de API
+│   │   └── api.ts
+│   ├── components/       # Componentes reutilizáveis
+│   ├── types/            # Tipos TypeScript
+│   └── utils/            # Utilitários
+├── App.tsx               # Componente raiz
+├── app.json              # Configuração do Expo
+└── package.json          # Dependências
+```
+
+## 🔐 Autenticação
+
+O aplicativo usa autenticação baseada em token JWT. O token é armazenado de forma segura usando `expo-secure-store`.
+
+### Fluxo de Login
+
+1. Usuário insere email e senha
+2. Requisição POST para `/api/auth/login`
+3. Servidor retorna token JWT
+4. Token é armazenado em secure storage
+5. Token é incluído em todas as requisições subsequentes
+
+## 🔌 Integração com Backend
+
+O app se comunica com o backend LogiTech Pro através de uma API REST. Certifique-se de que:
+
+1. O servidor backend está rodando
+2. A URL da API está corretamente configurada em `.env`
+3. Os endpoints estão disponíveis
+
+### Endpoints Utilizados
+
+- `POST /api/auth/login` - Login
+- `GET /api/dashboard/stats` - Estatísticas do dashboard
+- `GET /api/products/list` - Lista de produtos
+- `GET /api/transactions/list` - Histórico de transações
+
+## 📦 Build para Produção
+
+### Android
+
+```bash
+eas build --platform android
+```
+
+Isso criará um APK ou AAB que pode ser publicado na Google Play Store.
+
+### iOS
+
+```bash
+eas build --platform ios
+```
+
+Isso criará um IPA que pode ser publicado na App Store.
+
+### Pré-requisitos para Build
+
+1. Conta Expo (gratuita)
+2. Conta Apple Developer (para iOS)
+3. Conta Google Play Developer (para Android)
+
+## 🧪 Testes
+
+```bash
+npm test
+```
+
+## 🐛 Troubleshooting
+
+### Erro: "Cannot find module"
+
+```bash
+rm -rf node_modules
+npm install
+```
+
+### Erro: "API connection refused"
+
+1. Verifique se o servidor backend está rodando
+2. Verifique a URL da API em `.env`
+3. Certifique-se de que o dispositivo pode acessar o servidor
+
+### Erro: "Token expired"
+
+O app automaticamente faz logout se o token expirar. Faça login novamente.
+
+## 📚 Documentação Adicional
+
+- [Expo Documentation](https://docs.expo.dev)
+- [React Native Documentation](https://reactnative.dev)
+- [LogiTech Pro Backend](../README.md)
+
+## 📄 Licença
+
+MIT License - veja [LICENSE](../LICENSE) para detalhes.
+
+## 🤝 Suporte
+
+Para problemas ou sugestões, abra uma issue no repositório.
+
+---
+
+**LogiTech Pro Mobile** - Gestão de estoque na palma da sua mão 📱
